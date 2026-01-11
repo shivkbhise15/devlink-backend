@@ -9,7 +9,19 @@ const searchRoute = require("./src/routes/search.routes")
 const historyRoute = require("./src/routes/history.route")
 const app = express();
 
-app.use(cors());
+const corsOptions = {
+  origin: [
+    "http://localhost:5173",
+    "https://devlink-frontend.vercel.app" // 👈 CHANGE to your actual Vercel URL
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true,
+};
+
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions)); // 🔥 THIS LINE IS IMPORTANT
+
 app.use(express.json()); 
 
 connectDB();
